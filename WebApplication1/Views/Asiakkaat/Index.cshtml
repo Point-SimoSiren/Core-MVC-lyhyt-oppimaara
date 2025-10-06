@@ -1,0 +1,60 @@
+﻿@model IEnumerable<WebApplication1.Models.Asiakkaat>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<form class="d-flex ms-2" method="get" asp-controller="Asiakkaat" asp-action="Index">
+    <input class="form-control me-2" type="search" name="search" placeholder="Hae asiakkaita" aria-label="Haku" />
+    <button class="btn btn-outline-success" type="submit">Haku</button>
+</form>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nimi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Puhelin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Osoite)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sahkoposti)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nimi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Puhelin)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Osoite)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sahkoposti)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.AsiakasId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AsiakasId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AsiakasId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
